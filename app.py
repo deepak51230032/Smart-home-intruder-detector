@@ -12,6 +12,8 @@ import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.image import MIMEImage
+import socket
+import shutil
 
 try:
     import winsound
@@ -56,40 +58,119 @@ sse_clients = []
 ALERT_COOLDOWN = 15
 last_alert_time = 0
 
-def load_db():
-    if not os.path.exists(DB_PATH):
-        # Create default
-        data = {
-            "settings": {
-                "intruder_detection_enabled": True,
-                "recognition_threshold": 45,
-                "email_notifications": False,
-                "email_smtp_server": "smtp.gmail.com",
-                "email_smtp_port": 587,
-                "email_sender": "",
-                "email_receiver": "",
-                "email_password": ""
-            },
-            "known_faces": [],
-            "logs": []
-        }
-        with open(DB_PATH, 'w') as f:
-            json.dump(data, f, indent=2)
-        return data
+# Database Thread Lock & Cache to avoid Windows concurrent write conflicts
+db_lock = threading.Lock()
+cached_db_data = None
+
+def get_server_url():
+    db_data = load_db()
+    settings = db_data.get("settings", {})
+    configured_url = settings.get("server_url", "").strip()
+    if configured_url:
+        return configured_url
     
+    # Auto-detect local network IP
     try:
-        with open(DB_PATH, 'r') as f:
-            return json.load(f)
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return f"http://{ip}:5000"
+    except Exception:
+        return "http://localhost:5000"
+
+def get_current_delay():
+    global last_alert_time
+    if last_alert_time > 0:
+        time_passed = time.time() - last_alert_time
+        remaining = ALERT_COOLDOWN - time_passed
+        if remaining > 0:
+            return f"{int(remaining)}s"
+    return "0s"
+
+def draw_hud(frame, status, access, delay):
+    """Draw a styled semi-transparent dark box for HUD in the top-right corner."""
+    try:
+        h, w, _ = frame.shape
+        x1, y1 = w - 240, 10
+        x2, y2 = w - 10, 95
+        
+        # Semi-transparent overlay
+        overlay = frame.copy()
+        cv2.rectangle(overlay, (x1, y1), (x2, y2), (20, 15, 30), -1)
+        cv2.addWeighted(overlay, 0.65, frame, 0.35, 0, frame)
+        
+        # Purple border
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (139, 92, 246), 1)
+        
+        # Text fields
+        cv2.putText(frame, f"STATUS: {status}", (x1 + 10, y1 + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1, cv2.LINE_AA)
+        
+        # Color access depending on status
+        if "Granted" in access:
+            access_color = (0, 255, 0) # Green
+        elif access == "Denied":
+            access_color = (0, 0, 255) # Red
+        else:
+            access_color = (150, 150, 150) # Gray
+            
+        cv2.putText(frame, f"ACCESS: {access}", (x1 + 10, y1 + 45), cv2.FONT_HERSHEY_SIMPLEX, 0.45, access_color, 1, cv2.LINE_AA)
+        
+        # Color for delay
+        delay_color = (0, 165, 255) if delay != "0s" else (150, 150, 150) # Orange if active, else Gray
+        cv2.putText(frame, f"DELAY: {delay}", (x1 + 10, y1 + 70), cv2.FONT_HERSHEY_SIMPLEX, 0.45, delay_color, 1, cv2.LINE_AA)
     except Exception as e:
-        print(f"Error loading db.json: {e}")
-        return {"settings": {}, "known_faces": [], "logs": []}
+        print(f"Error in draw_hud: {e}")
+
+def load_db(force_reload=False):
+    global cached_db_data
+    with db_lock:
+        if cached_db_data is not None and not force_reload:
+            return cached_db_data
+            
+        if not os.path.exists(DB_PATH):
+            data = {
+                "settings": {
+                    "intruder_detection_enabled": True,
+                    "recognition_threshold": 40,
+                    "email_notifications": False,
+                    "email_smtp_server": "smtp.gmail.com",
+                    "email_smtp_port": 587,
+                    "email_sender": "",
+                    "email_receiver": "",
+                    "email_password": "",
+                    "server_url": ""
+                },
+                "known_faces": [],
+                "logs": []
+            }
+            cached_db_data = data
+            try:
+                with open(DB_PATH, 'w') as f:
+                    json.dump(data, f, indent=2)
+            except Exception as e:
+                print(f"Error writing initial db.json: {e}")
+            return data
+        
+        try:
+            with open(DB_PATH, 'r') as f:
+                cached_db_data = json.load(f)
+            return cached_db_data
+        except Exception as e:
+            print(f"Error loading db.json: {e}")
+            if cached_db_data is not None:
+                return cached_db_data
+            return {"settings": {}, "known_faces": [], "logs": []}
 
 def save_db(data):
-    try:
-        with open(DB_PATH, 'w') as f:
-            json.dump(data, f, indent=2)
-    except Exception as e:
-        print(f"Error saving db.json: {e}")
+    global cached_db_data
+    with db_lock:
+        cached_db_data = data
+        try:
+            with open(DB_PATH, 'w') as f:
+                json.dump(data, f, indent=2)
+        except Exception as e:
+            print(f"Error saving db.json: {e}")
 
 def send_sse_event(event_type, data):
     """Notify all connected clients via SSE."""
@@ -103,55 +184,74 @@ def send_sse_event(event_type, data):
 
 def log_message(msg_type, recipient, content, status):
     """Add a notification dispatch record to db.json."""
-    db_data = load_db()
-    if "messages" not in db_data:
-        db_data["messages"] = []
-    
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    db_data["messages"].append({
-        "timestamp": timestamp,
-        "type": msg_type,
-        "recipient": recipient,
-        "content": content,
-        "status": status
-    })
-    save_db(db_data)
+    try:
+        db_data = load_db()
+        if "messages" not in db_data:
+            db_data["messages"] = []
+        
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        db_data["messages"].append({
+            "timestamp": timestamp,
+            "type": msg_type,
+            "recipient": recipient,
+            "content": content,
+            "status": status
+        })
+        save_db(db_data)
+    except Exception as e:
+        print(f"Error in log_message: {e}")
 
 def send_email_alert(image_path, timestamp):
     """Sends email alert asynchronously with the intruder snapshot."""
-    db_data = load_db()
-    settings = db_data.get("settings", {})
-    
-    sender = settings.get("email_sender")
-    password = settings.get("email_password")
-    receiver = settings.get("email_receiver")
-    smtp_server = settings.get("email_smtp_server")
-    smtp_port = settings.get("email_smtp_port")
-
-    msg_body = f"🚨 Aura Shield Security Alert: Intruder detected at {timestamp}! Please check your home security camera dashboard immediately."
-
-    if not settings.get("email_notifications"):
-        return
-
-    if not sender or not password or not receiver:
-        log_message("EMAIL", receiver or "user@domain.com", msg_body, "Simulated")
-        print("SMTP Email Configuration missing fields. Logged as Simulated.")
-        return
-
     try:
+        db_data = load_db()
+        settings = db_data.get("settings", {})
+        
+        sender = settings.get("email_sender")
+        password = settings.get("email_password")
+        receiver = settings.get("email_receiver")
+        smtp_server = settings.get("email_smtp_server")
+        smtp_port = settings.get("email_smtp_port")
+
+        msg_body = f"🚨 Smart Home Intruder Detection Alert: Intruder detected at {timestamp}! Status: NOT ALLOWED. Please check your home security camera dashboard immediately."
+
+        if not settings.get("email_notifications"):
+            return
+
+        if not sender or not password or not receiver:
+            log_message("EMAIL", receiver or "user@domain.com", msg_body, "Simulated")
+            print("SMTP Email Configuration missing fields. Logged as Simulated.")
+            return
+
+        filename = os.path.basename(image_path)
+        server_url = get_server_url()
+
         msg = MIMEMultipart()
         msg['Subject'] = f"🚨 SECURITY ALERT: Intruder Detected at {timestamp}"
         msg['From'] = sender
         msg['To'] = receiver
 
-        # Body
+        # Body with Status, Access, and Delay
         body = f"""
-        <h3>Aura Shield Intruder Alert</h3>
+        <h3>Smart Home Intruder Detection HUD Alert</h3>
         <p>An unrecognized face was detected by your Smart Home Security Camera.</p>
+        <p><strong>Real-Time System Info:</strong></p>
+        <ul>
+            <li><strong>Status:</strong> <span style="color: red; font-weight: bold;">INTRUDER DETECTED</span></li>
+            <li><strong>Access:</strong> <span style="color: red; font-weight: bold;">DENIED</span></li>
+            <li><strong>Delay Cooldown:</strong> 15s</li>
+        </ul>
         <p><strong>Time:</strong> {timestamp}</p>
-        <p>See attached snapshot for identification.</p>
+        <p>See attached snapshot for identification (the image has been annotated with the security HUD and bounding box).</p>
         <br>
-        <p>This is an automated message sent by Aura Shield Smart Security.</p>
+        <div style="margin: 24px 0; padding: 16px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+            <p style="margin-top: 0; font-weight: bold;">Remote Action Control:</p>
+            <p style="font-size: 0.9em; color: #64748b; margin-bottom: 16px;">You can grant or deny access to this guest from your current remote location:</p>
+            <a href="{server_url}/remote_action/allow/{filename}" style="background-color: #10B981; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-right: 15px; display: inline-block;">🟢 Allow Access & Register</a>
+            <a href="{server_url}/remote_action/deny/{filename}" style="background-color: #EF4444; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">🔴 Deny Access</a>
+        </div>
+        <br>
+        <p>This is an automated message sent by Smart Home Intruder Detection Security.</p>
         """
         msg.attach(MIMEText(body, 'html'))
 
@@ -159,7 +259,7 @@ def send_email_alert(image_path, timestamp):
         with open(image_path, 'rb') as f:
             img_data = f.read()
         
-        image = MIMEImage(img_data, name=os.path.basename(image_path))
+        image = MIMEImage(img_data, name=filename)
         msg.attach(image)
 
         # Connect and Send
@@ -176,25 +276,25 @@ def send_email_alert(image_path, timestamp):
 
 def send_sms_alert(timestamp):
     """Sends SMS alert via Twilio, or simulates it if not configured or twilio package is missing."""
-    db_data = load_db()
-    settings = db_data.get("settings", {})
-    
-    if not settings.get("sms_notifications"):
-        return
-        
-    sid = settings.get("twilio_sid")
-    token = settings.get("twilio_auth_token")
-    from_num = settings.get("twilio_from")
-    to_num = settings.get("twilio_to")
-    
-    msg_content = f"🚨 Aura Shield Security Alert: Intruder detected at {timestamp}! Please check your home security camera dashboard immediately."
-    
-    if not sid or not token or not from_num or not to_num:
-        log_message("SMS", to_num or "+91XXXXXXXXXX", msg_content, "Simulated")
-        print("Twilio SMS Configuration missing fields. Logged as Simulated.")
-        return
-        
     try:
+        db_data = load_db()
+        settings = db_data.get("settings", {})
+        
+        if not settings.get("sms_notifications"):
+            return
+            
+        sid = settings.get("twilio_sid")
+        token = settings.get("twilio_auth_token")
+        from_num = settings.get("twilio_from")
+        to_num = settings.get("twilio_to")
+        
+        msg_content = f"🚨 Smart Home Intruder Detection Security Alert: Intruder detected at {timestamp}! Status: NOT ALLOWED. Please check your home security camera dashboard immediately."
+        
+        if not sid or not token or not from_num or not to_num:
+            log_message("SMS", to_num or "+91XXXXXXXXXX", msg_content, "Simulated")
+            print("Twilio SMS Configuration missing fields. Logged as Simulated.")
+            return
+            
         from twilio.rest import Client as TwilioClient
         client = TwilioClient(sid, token)
         client.messages.create(
@@ -214,101 +314,114 @@ def send_sms_alert(timestamp):
 def trigger_intruder_alert(frame, timestamp):
     """Save snapshot, update database, and notify via SSE, Email, and SMS."""
     global last_alert_time
-    now = time.time()
-    
-    # Cooldown check
-    if now - last_alert_time < ALERT_COOLDOWN:
-        return
-    
-    last_alert_time = now
-    
-    # Format file path
-    filename = f"intruder_{timestamp.replace(':', '-').replace(' ', '_')}.jpg"
-    filepath = os.path.join(INTRUDERS_DIR, filename)
-    
-    # Save frame
-    cv2.imwrite(filepath, frame)
-    
-    # Update DB
-    db_data = load_db()
-    
-    email_active = db_data["settings"].get("email_notifications", False)
-    sms_active = db_data["settings"].get("sms_notifications", False)
-    
-    action = "Logged"
-    if email_active and sms_active:
-        action = "Logged, Email & SMS Dispatched"
-    elif email_active:
-        action = "Logged & Email Dispatched"
-    elif sms_active:
-        action = "Logged & SMS Dispatched"
+    try:
+        now = time.time()
+        
+        # Cooldown check
+        if now - last_alert_time < ALERT_COOLDOWN:
+            return
+        
+        last_alert_time = now
+        
+        # Format file path
+        filename = f"intruder_{timestamp.replace(':', '-').replace(' ', '_')}.jpg"
+        filepath = os.path.join(INTRUDERS_DIR, filename)
+        
+        # Save frame (annotated frame)
+        cv2.imwrite(filepath, frame)
+        
+        # Update DB
+        db_data = load_db()
+        settings = db_data.get("settings", {})
+        
+        email_active = settings.get("email_notifications", False)
+        sms_active = settings.get("sms_notifications", False)
+        
+        action = "Logged"
+        if email_active and sms_active:
+            action = "Logged, Email & SMS Dispatched"
+        elif email_active:
+            action = "Logged & Email Dispatched"
+        elif sms_active:
+            action = "Logged & SMS Dispatched"
 
-    # Save log
-    log_entry = {
-        "timestamp": timestamp,
-        "is_intruder": True,
-        "name": "Unknown",
-        "confidence": 100,
-        "image": filename,
-        "action": action
-    }
-    db_data["logs"].append(log_entry)
-    save_db(db_data)
-    
-    # Play warning alarm sound on the server side (Windows host)
-    threading.Thread(target=play_warning_beep, daemon=True).start()
-    
-    # Dispatch Email/SMS in separate threads
-    if email_active:
-        threading.Thread(target=send_email_alert, args=(filepath, timestamp), daemon=True).start()
-    else:
-        # If disabled but alert is triggered, log to internal messages that it was bypassed
-        log_message("EMAIL", "None", f"Intruder detected at {timestamp}. Email alerts disabled.", "Simulated")
+        # Save log
+        log_entry = {
+            "timestamp": timestamp,
+            "is_intruder": True,
+            "name": "Unknown",
+            "confidence": 100,
+            "image": filename,
+            "action": action
+        }
+        if "logs" not in db_data:
+            db_data["logs"] = []
+        db_data["logs"].append(log_entry)
+        save_db(db_data)
+        
+        # Play warning alarm sound on the server side (Windows host)
+        threading.Thread(target=play_warning_beep, daemon=True).start()
+        
+        # Dispatch Email/SMS in separate threads
+        if email_active:
+            threading.Thread(target=send_email_alert, args=(filepath, timestamp), daemon=True).start()
+        else:
+            log_message("EMAIL", "None", f"Intruder detected at {timestamp}. Email alerts disabled.", "Simulated")
 
-    if sms_active:
-        threading.Thread(target=send_sms_alert, args=(timestamp,), daemon=True).start()
-    else:
-        # If disabled but alert is triggered, log to internal messages that it was bypassed
-        log_message("SMS", "None", f"Intruder detected at {timestamp}. SMS alerts disabled.", "Simulated")
-    
-    # Send SSE push notification
-    send_sse_event("intruder_alert", {
-        "time": timestamp,
-        "image": filename
-    })
+        if sms_active:
+            threading.Thread(target=send_sms_alert, args=(timestamp,), daemon=True).start()
+        else:
+            log_message("SMS", "None", f"Intruder detected at {timestamp}. SMS alerts disabled.", "Simulated")
+        
+        # Send SSE push notification
+        send_sse_event("intruder_alert", {
+            "time": timestamp,
+            "image": filename
+        })
+    except Exception as e:
+        print(f"Error in trigger_intruder_alert: {e}")
 
 def trigger_known_face_log(name, confidence, filename, timestamp):
     """Logs the presence of a known family member in db.json."""
-    db_data = load_db()
-    
-    # To prevent logs from flooding, log the same person max once every 2 minutes
-    recent_logs = [l for l in db_data["logs"] if l["name"] == name]
-    if recent_logs:
-        # Check time of the last log
-        last_log_time_str = recent_logs[-1]["timestamp"]
-        try:
-            last_log_dt = datetime.strptime(last_log_time_str, "%Y-%m-%d %H:%M:%S")
-            diff = (datetime.now() - last_log_dt).total_seconds()
-            if diff < 120:  # 2 minutes cooldown
-                return
-        except ValueError:
-            pass
+    try:
+        db_data = load_db()
+        
+        # To prevent logs from flooding, log the same person max once every 2 minutes
+        recent_logs = [l for l in db_data.get("logs", []) if l.get("name") == name]
+        if recent_logs:
+            # Check time of the last log
+            last_log_time_str = recent_logs[-1].get("timestamp")
+            if last_log_time_str:
+                try:
+                    last_log_dt = datetime.strptime(last_log_time_str, "%Y-%m-%d %H:%M:%S")
+                    diff = (datetime.now() - last_log_dt).total_seconds()
+                    if diff < 120:  # 2 minutes cooldown
+                        return
+                except ValueError:
+                    pass
 
-    log_entry = {
-        "timestamp": timestamp,
-        "is_intruder": False,
-        "name": name,
-        "confidence": confidence,
-        "image": filename,
-        "action": "Authorized Access"
-    }
-    
-    db_data["logs"].append(log_entry)
-    save_db(db_data)
+        log_entry = {
+            "timestamp": timestamp,
+            "is_intruder": False,
+            "name": name,
+            "confidence": confidence,
+            "image": filename,
+            "action": "Authorized Access"
+        }
+        
+        if "logs" not in db_data:
+            db_data["logs"] = []
+        db_data["logs"].append(log_entry)
+        save_db(db_data)
 
-    # Log details of the detected authorized face in the message center
-    msg_content = f"🔓 Aura Shield Info: Registered user '{name}' was recognized at the front door (Confidence: {confidence}%)."
-    log_message("SMS" if db_data["settings"].get("sms_notifications") else "EMAIL", "In-App Console", msg_content, "Simulated")
+        # Log details of the detected authorized face in the message center
+        msg_content = f"🔓 Smart Home Intruder Detection Info: Registered user '{name}' was recognized at the front door (Confidence: {confidence}%)."
+        
+        settings = db_data.get("settings", {})
+        sms_active = settings.get("sms_notifications", False)
+        log_message("SMS" if sms_active else "EMAIL", "In-App Console", msg_content, "Simulated")
+    except Exception as e:
+        print(f"Error in trigger_known_face_log: {e}")
 
 # Camera Capture Thread
 def camera_stream_loop():
@@ -334,7 +447,7 @@ def camera_stream_loop():
         db_data = load_db()
         settings = db_data.get("settings", {})
         detection_enabled = settings.get("intruder_detection_enabled", True)
-        threshold = settings.get("recognition_threshold", 60)
+        threshold = settings.get("recognition_threshold", 40)
         
         if not use_mock_stream:
             # Physical camera stream
@@ -358,7 +471,7 @@ def camera_stream_loop():
                 cv2.line(frame, (0, y), (640, y), (30, 25, 45), 1)
                 
             # Camera details HUD
-            cv2.putText(frame, "AURA SHIELD SECURITY - SIMULATED FEED", (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (139, 92, 246), 1, cv2.LINE_AA)
+            cv2.putText(frame, "INTRUDER DETECTION SECURITY - SIMULATED FEED", (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (139, 92, 246), 1, cv2.LINE_AA)
             cv2.putText(frame, timestamp_str, (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (150, 150, 150), 1, cv2.LINE_AA)
             
             # Cycle through simulation states:
@@ -368,9 +481,12 @@ def camera_stream_loop():
                 mock_face_type = (mock_face_type + 1) % 3
                 state_timer = now
             
+            mock_delay = get_current_delay()
+            
             if mock_face_type == 0:
                 # Room empty state
-                cv2.putText(frame, "STATUS: SECURE (NO MOTION)", (20, 450), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (16, 185, 129), 1)
+                mock_status = "SECURE"
+                mock_access = "Idle"
             else:
                 # Face simulation
                 mock_x += mock_dx
@@ -382,23 +498,25 @@ def camera_stream_loop():
                 if mock_y < 80 or mock_y > 400:
                     mock_dy = -mock_dy
                 
-                # Draw simulated face features (Circle for face, dots for eyes, curved line for mouth)
+                # Draw simulated face features
                 cv2.circle(frame, (mock_x, mock_y), 50, (200, 200, 200), -1) # Head
                 cv2.circle(frame, (mock_x - 15, mock_y - 12), 6, (40, 40, 40), -1) # Left Eye
                 cv2.circle(frame, (mock_x + 15, mock_y - 12), 6, (40, 40, 40), -1) # Right Eye
-                cv2.circle(frame, (mock_x, mock_y + 10), 8, (40, 40, 40), 2) # Mouth/Nose
+                cv2.circle(frame, (mock_x, mock_y + 10), 8, (40, 40, 40), 2) # Mouth
                 
-                # Detect and recognize the simulated face
                 if mock_face_type == 1:
                     # Known person simulation
                     known_users = db_data.get("known_faces", [])
-                    name = known_users[0]["name"] if known_users else "Rajeev Kumar"
+                    name = known_users[0] if known_users else "Rajeev Kumar"
                     color = (0, 255, 0)
                     cv2.rectangle(frame, (mock_x - 55, mock_y - 55), (mock_x + 55, mock_y + 55), color, 2)
                     cv2.putText(frame, f"{name} (92%)", (mock_x - 55, mock_y - 65), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
                     
+                    mock_status = "AUTHORIZED ACCESS"
+                    mock_access = f"Granted ({name})"
+                    
                     # Log presence of known user
-                    user_img = known_users[0]["image"] if known_users else "default.jpg"
+                    user_img = f"{name.replace(' ', '_')}.jpg"
                     trigger_known_face_log(name, 92, user_img, timestamp_str)
                 else:
                     # Intruder simulation
@@ -406,32 +524,64 @@ def camera_stream_loop():
                     cv2.rectangle(frame, (mock_x - 55, mock_y - 55), (mock_x + 55, mock_y + 55), color, 2)
                     cv2.putText(frame, "Intruder (Unknown)", (mock_x - 55, mock_y - 65), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
                     
+                    mock_status = "INTRUDER DETECTED"
+                    mock_access = "Denied"
+                    
                     if detection_enabled:
+                        draw_hud(frame, mock_status, mock_access, mock_delay)
                         trigger_intruder_alert(frame, timestamp_str)
+            
+            # Draw HUD on the frame
+            if mock_face_type == 0 or mock_face_type == 1:
+                draw_hud(frame, mock_status, mock_access, mock_delay)
                         
         # Apply face recognition engine on physical camera frame
         if not use_mock_stream:
             try:
                 annotated_frame, detections = face_engine.detect_and_recognize(frame, threshold)
                 
-                # Handle detections logic
+                # Determine Status, Access, Delay
+                status = "SECURE"
+                access = "Idle"
+                delay = get_current_delay()
+                
+                # Classify the frame status: Prioritize Authorized Detections
+                has_intruder = False
+                has_authorized = False
+                authorized_name = ""
+                authorized_confidence = 0
+                
                 for det in detections:
                     if det["is_intruder"]:
-                        if detection_enabled:
-                            trigger_intruder_alert(frame, timestamp_str)
+                        has_intruder = True
                     else:
-                        # Find filename for known face
-                        name = det["name"]
-                        filename = f"{name.replace(' ', '_')}.jpg"
-                        # Verify physical file exists
-                        if not os.path.exists(os.path.join(KNOWN_FACES_DIR, filename)):
-                            # Check files in folder
-                            files = os.listdir(KNOWN_FACES_DIR)
-                            matching = [f for f in files if f.startswith(name.replace(' ', '_'))]
-                            filename = matching[0] if matching else "default.jpg"
-                            
-                        trigger_known_face_log(name, det["confidence"], filename, timestamp_str)
-                        
+                        has_authorized = True
+                        if det["confidence"] > authorized_confidence:
+                            authorized_confidence = det["confidence"]
+                            authorized_name = det["name"]
+                
+                if has_authorized:
+                    status = "AUTHORIZED ACCESS"
+                    access = f"Granted ({authorized_name})"
+                    
+                    filename = f"{authorized_name.replace(' ', '_')}.jpg"
+                    files = os.listdir(KNOWN_FACES_DIR)
+                    matching = [f for f in files if f.startswith(authorized_name.replace(' ', '_') + "__") or f.startswith(authorized_name.replace(' ', '_') + ".")]
+                    filename = matching[0] if matching else "default.jpg"
+                    
+                    trigger_known_face_log(authorized_name, authorized_confidence, filename, timestamp_str)
+                elif has_intruder:
+                    status = "INTRUDER DETECTED"
+                    access = "Denied"
+                    if detection_enabled:
+                        draw_hud(annotated_frame, status, access, delay)
+                        trigger_intruder_alert(annotated_frame, timestamp_str)
+                else:
+                    status = "SECURE"
+                    access = "Idle"
+                
+                # Draw HUD on the frame
+                draw_hud(annotated_frame, status, access, delay)
                 frame = annotated_frame
             except Exception as e:
                 print(f"Error processing frame: {e}")
@@ -491,17 +641,31 @@ def video_feed():
 @app.route('/database')
 def database():
     db_data = load_db()
-    known_faces = []
     
-    # Populate known faces list with image details
+    # Scan known faces directory and group by user name to support multiple samples
+    user_images = {}
     files = os.listdir(KNOWN_FACES_DIR)
     for f in files:
         if f.lower().endswith(('.jpg', '.jpeg', '.png')):
-            name = os.path.splitext(f)[0].split('_')[0].replace('-', ' ')
-            known_faces.append({
-                "name": name,
-                "image": f
-            })
+            base_name = os.path.splitext(f)[0]
+            if "__" in base_name:
+                name = base_name.split('__')[0].replace('_', ' ')
+            else:
+                name = base_name.split('_')[0].replace('-', ' ')
+                
+            if name not in user_images:
+                user_images[name] = []
+            user_images[name].append(f)
+            
+    known_faces = []
+    for name, img_list in user_images.items():
+        img_list.sort()
+        known_faces.append({
+            "name": name,
+            "image": img_list[0],  # Main avatar
+            "count": len(img_list),
+            "all_images": img_list
+        })
 
     return render_template('database.html',
                            active_page='database',
@@ -515,8 +679,10 @@ def register_user():
     if not username:
         flash("Username is required.", "danger")
         return redirect(url_for('database'))
-    
-    filename = f"{username.replace(' ', '_')}.jpg"
+        
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    # Store multiple photos using double underscore separator
+    filename = f"{username.replace(' ', '_')}__{timestamp}.jpg"
     filepath = os.path.join(KNOWN_FACES_DIR, filename)
     
     try:
@@ -542,32 +708,40 @@ def register_user():
         # Retrain the face engine with the new image
         retrained = face_engine.train_engine()
         if retrained:
-            flash(f"Successfully registered and trained {username}!", "success")
+            flash(f"Successfully registered and trained sample for {username}!", "success")
         else:
-            flash(f"Registered {username}, but face recognition engine could not find a clear face to train on.", "warning")
+            flash(f"Registered {username}, but face recognition engine could not find a clear face to train on. Try another photo.", "warning")
             
     except Exception as e:
         flash(f"Error registering user: {str(e)}", "danger")
         
     return redirect(url_for('database'))
 
-@app.route('/delete_user/<filename>', methods=['POST'])
-def delete_user(filename):
-    filepath = os.path.join(KNOWN_FACES_DIR, filename)
+@app.route('/delete_user/<username>', methods=['POST'])
+def delete_user(username):
     try:
-        if os.path.exists(filepath):
-            os.remove(filepath)
-            
+        files = os.listdir(KNOWN_FACES_DIR)
+        deleted_count = 0
+        for f in files:
+            base_name = os.path.splitext(f)[0]
+            if "__" in base_name:
+                name = base_name.split('__')[0].replace('_', ' ')
+            else:
+                name = base_name.split('_')[0].replace('-', ' ')
+                
+            if name.lower() == username.lower():
+                os.remove(os.path.join(KNOWN_FACES_DIR, f))
+                deleted_count += 1
+                
         # Retrain face recognition
         face_engine.train_engine()
         
         # Sync with database known faces names
         db_data = load_db()
-        name_to_remove = os.path.splitext(filename)[0].split('_')[0].replace('-', ' ')
-        db_data["known_faces"] = [n for n in db_data["known_faces"] if n != name_to_remove]
+        db_data["known_faces"] = [n for n in db_data.get("known_faces", []) if n.lower() != username.lower()]
         save_db(db_data)
         
-        flash("User successfully deleted and recognition retrained.", "success")
+        flash(f"User '{username}' and all {deleted_count} sample images deleted successfully.", "success")
     except Exception as e:
         flash(f"Error deleting user: {str(e)}", "danger")
         
@@ -608,12 +782,13 @@ def save_settings():
     settings = db_data.get("settings", {})
     
     settings["intruder_detection_enabled"] = 'intruder_detection_enabled' in request.form
-    settings["recognition_threshold"] = int(request.form.get('recognition_threshold', 45))
+    settings["recognition_threshold"] = int(request.form.get('recognition_threshold', 40))
     settings["email_notifications"] = 'email_notifications' in request.form
     settings["email_smtp_server"] = request.form.get('email_smtp_server', '').strip()
     settings["email_smtp_port"] = int(request.form.get('email_smtp_port', 587))
     settings["email_sender"] = request.form.get('email_sender', '').strip()
     settings["email_receiver"] = request.form.get('email_receiver', '').strip()
+    settings["server_url"] = request.form.get('server_url', '').strip()
     
     # If a new password is submitted, update it; otherwise keep the old one
     new_password = request.form.get('email_password', '').strip()
@@ -631,6 +806,8 @@ def save_settings():
     save_db(db_data)
     
     flash("Settings updated successfully.", "success")
+    # Force reload database cache to apply new settings immediately
+    load_db(force_reload=True)
     return redirect(url_for('settings'))
 
 @app.route('/messages')
@@ -638,6 +815,17 @@ def messages_page():
     db_data = load_db()
     messages_list = db_data.get("messages", [])
     return render_template('messages.html', active_page='messages', messages=messages_list)
+
+@app.route('/capture_current_frame', methods=['GET'])
+def capture_current_frame():
+    """Returns the current raw video frame as a base64 encoded string to bypass browser canvas capture limits."""
+    global latest_frame
+    with lock:
+        if latest_frame is None:
+            return jsonify({"error": "Camera feed is not ready yet."}), 503
+        _, buffer = cv2.imencode('.jpg', latest_frame)
+        encoded_img = base64.b64encode(buffer).decode('utf-8')
+        return jsonify({"image": f"data:image/jpeg;base64,{encoded_img}"})
 
 @app.route('/process_frame', methods=['POST'])
 def process_frame():
@@ -659,30 +847,61 @@ def process_frame():
         db_data = load_db()
         settings = db_data.get("settings", {})
         detection_enabled = settings.get("intruder_detection_enabled", True)
-        threshold = settings.get("recognition_threshold", 45)
+        threshold = settings.get("recognition_threshold", 40)
         
         # Process frame
         annotated_frame, detections = face_engine.detect_and_recognize(frame, threshold)
         
-        # Handle intruder / known face logic
+        # Determine Status, Access, Delay: Prioritize Authorized detections
+        has_intruder = False
+        has_authorized = False
+        authorized_name = ""
+        authorized_confidence = 0
+        
         for det in detections:
             if det["is_intruder"]:
-                if detection_enabled:
-                    trigger_intruder_alert(frame, timestamp_str)
+                has_intruder = True
             else:
-                name = det["name"]
-                filename = f"{name.replace(' ', '_')}.jpg"
-                if not os.path.exists(os.path.join(KNOWN_FACES_DIR, filename)):
-                    files = os.listdir(KNOWN_FACES_DIR)
-                    matching = [f for f in files if f.startswith(name.replace(' ', '_'))]
-                    filename = matching[0] if matching else "default.jpg"
-                trigger_known_face_log(name, det["confidence"], filename, timestamp_str)
-                
+                has_authorized = True
+                if det["confidence"] > authorized_confidence:
+                    authorized_confidence = det["confidence"]
+                    authorized_name = det["name"]
+                    
+        delay = get_current_delay()
+        
+        if has_authorized:
+            status = "AUTHORIZED ACCESS"
+            access = f"Granted ({authorized_name})"
+            
+            filename = f"{authorized_name.replace(' ', '_')}.jpg"
+            files = os.listdir(KNOWN_FACES_DIR)
+            matching = [f for f in files if f.startswith(authorized_name.replace(' ', '_') + "__") or f.startswith(authorized_name.replace(' ', '_') + ".")]
+            filename = matching[0] if matching else "default.jpg"
+            
+            trigger_known_face_log(authorized_name, authorized_confidence, filename, timestamp_str)
+        elif has_intruder:
+            status = "INTRUDER DETECTED"
+            access = "Denied"
+            if detection_enabled:
+                draw_hud(annotated_frame, status, access, delay)
+                trigger_intruder_alert(annotated_frame, timestamp_str)
+        else:
+            status = "SECURE"
+            access = "Idle"
+            
+        # Draw HUD on frame
+        draw_hud(annotated_frame, status, access, delay)
+        
         # Encode annotated frame back to base64
         _, buffer = cv2.imencode('.jpg', annotated_frame)
         encoded_img = base64.b64encode(buffer).decode('utf-8')
         
-        return jsonify({"image": f"data:image/jpeg;base64,{encoded_img}"})
+        return jsonify({
+            "image": f"data:image/jpeg;base64,{encoded_img}",
+            "status": status,
+            "access": access,
+            "delay": delay
+        })
     except Exception as e:
         print(f"Error processing client frame: {e}")
         return jsonify({"error": str(e)}), 500
@@ -705,6 +924,465 @@ def get_known_face_image(filename):
 def get_intruder_image(filename):
     from flask import send_from_directory
     return send_from_directory(INTRUDERS_DIR, filename)
+
+# Remote Access Actions endpoints
+@app.route('/remote_action/allow/<filename>', methods=['GET'])
+def remote_allow(filename):
+    try:
+        intruder_path = os.path.join(INTRUDERS_DIR, filename)
+        if not os.path.exists(intruder_path):
+            return f"<h3>Error: Image file {filename} not found or has been cleared.</h3>", 404
+            
+        # Generate a unique guest name based on timestamp
+        timestamp_suffix = datetime.now().strftime("%Y%m%d_%H%M%S")
+        guest_name = f"Allowed Guest {timestamp_suffix}"
+        new_filename = f"Allowed_Guest__{timestamp_suffix}.jpg"
+        known_path = os.path.join(KNOWN_FACES_DIR, new_filename)
+        
+        # Copy the intruder image to known faces directory
+        shutil.copy(intruder_path, known_path)
+        
+        # Retrain face recognition engine to recognize them next time!
+        face_engine.train_engine()
+        
+        # Log the action
+        timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        db_data = load_db()
+        
+        # Update latest log entry for this intruder to mark it as authorized
+        if "logs" not in db_data:
+            db_data["logs"] = []
+            
+        for log in reversed(db_data.get("logs", [])):
+            if log.get("image") == filename:
+                log["is_intruder"] = False
+                log["name"] = guest_name
+                log["action"] = "Access Granted Remotely via Email"
+                break
+                
+        # Add a new log entry for the action
+        log_entry = {
+            "timestamp": timestamp_str,
+            "is_intruder": False,
+            "name": guest_name,
+            "confidence": 100,
+            "image": new_filename,
+            "action": "Access Allowed Remotely via Email"
+        }
+        db_data["logs"].append(log_entry)
+        
+        # Also log message center event
+        msg_content = f"🔓 Smart Home Intruder Detection Remote: Owner allowed access to unrecognized guest via Email. Registered as '{guest_name}'."
+        if "messages" not in db_data:
+            db_data["messages"] = []
+        db_data["messages"].append({
+            "timestamp": timestamp_str,
+            "type": "EMAIL",
+            "recipient": "In-App Console",
+            "content": msg_content,
+            "status": "Success"
+        })
+        
+        save_db(db_data)
+        
+        # Render confirmation page with a nice modern UI
+        html_content = f"""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Access Allowed - Smart Home Intruder Detection Remote</title>
+            <style>
+                :root {{
+                    --primary: #10b981;
+                    --primary-dark: #059669;
+                    --bg: #0f172a;
+                    --card-bg: #1e293b;
+                    --text: #f8fafc;
+                    --text-muted: #94a3b8;
+                }}
+                body {{
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    background-color: var(--bg);
+                    color: var(--text);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 100vh;
+                    margin: 0;
+                    padding: 20px;
+                }}
+                .card {{
+                    background-color: var(--card-bg);
+                    border-radius: 16px;
+                    padding: 32px;
+                    max-width: 450px;
+                    width: 100%;
+                    text-align: center;
+                    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+                }}
+                .badge {{
+                    display: inline-block;
+                    background-color: rgba(16, 185, 129, 0.1);
+                    color: var(--primary);
+                    padding: 6px 12px;
+                    border-radius: 9999px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    margin-bottom: 16px;
+                }}
+                h1 {{
+                    font-size: 1.8rem;
+                    margin-top: 0;
+                    margin-bottom: 8px;
+                }}
+                p {{
+                    color: var(--text-muted);
+                    font-size: 0.95rem;
+                    line-height: 1.5;
+                    margin-bottom: 24px;
+                }}
+                .visitor-img {{
+                    width: 200px;
+                    height: 200px;
+                    object-fit: cover;
+                    border-radius: 12px;
+                    border: 4px solid var(--primary);
+                    margin: 0 auto 24px auto;
+                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+                }}
+                .form-group {{
+                    text-align: left;
+                    margin-bottom: 20px;
+                }}
+                label {{
+                    display: block;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    margin-bottom: 8px;
+                    color: var(--text-muted);
+                }}
+                .form-control {{
+                    width: 100%;
+                    box-sizing: border-box;
+                    padding: 12px;
+                    background-color: rgba(15, 23, 42, 0.6);
+                    border: 1px solid rgba(148, 163, 184, 0.2);
+                    border-radius: 8px;
+                    color: var(--text);
+                    font-size: 1rem;
+                    transition: border-color 0.2s;
+                }}
+                .form-control:focus {{
+                    outline: none;
+                    border-color: var(--primary);
+                }}
+                .btn {{
+                    background-color: var(--primary);
+                    color: white;
+                    border: none;
+                    padding: 12px 24px;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    width: 100%;
+                    transition: background-color 0.2s;
+                }}
+                .btn:hover {{
+                    background-color: var(--primary-dark);
+                }}
+            </style>
+        </head>
+        <body>
+            <div class="card">
+                <span class="badge">🟢 ACCESS GRANTED</span>
+                <h1>Access Allowed</h1>
+                <p>You have approved access for this visitor. Their face has been saved and registered as allowed.</p>
+                
+                <img class="visitor-img" src="/data/known_faces/{new_filename}" alt="Visitor Photo">
+                
+                <form action="/remote_action/rename/{new_filename}" method="POST">
+                    <div class="form-group">
+                        <label for="new_name">Label/Name for this person</label>
+                        <input type="text" id="new_name" name="new_name" class="form-control" placeholder="e.g. Uncle John, Delivery Person" required>
+                    </div>
+                    <button type="submit" class="btn">Save & Update Name</button>
+                </form>
+            </div>
+        </body>
+        </html>
+        """
+        return html_content
+    except Exception as e:
+        print(f"Error in remote_allow: {e}")
+        return f"""
+        <div style="font-family: sans-serif; text-align: center; padding: 40px; color: #ef4444;">
+            <h2>❌ Server Side Error</h2>
+            <p>{str(e)}</p>
+            <p>Please check the server logs for more details.</p>
+        </div>
+        """, 500
+
+@app.route('/remote_action/rename/<filename>', methods=['POST'])
+def remote_rename(filename):
+    try:
+        new_name = request.form.get('new_name', '').strip()
+        if not new_name:
+            return "<h3>Error: Name cannot be empty.</h3>", 400
+            
+        old_filepath = os.path.join(KNOWN_FACES_DIR, filename)
+        if not os.path.exists(old_filepath):
+            return f"<h3>Error: Registered file {filename} not found.</h3>", 404
+            
+        # Standardize the file name using double underscores to preserve space formatting
+        timestamp_suffix = datetime.now().strftime("%Y%m%d_%H%M%S")
+        clean_name = new_name.replace(' ', '_')
+        new_filename = f"{clean_name}__{timestamp_suffix}.jpg"
+        new_filepath = os.path.join(KNOWN_FACES_DIR, new_filename)
+        
+        # Rename file
+        os.rename(old_filepath, new_filepath)
+        
+        # Retrain recognition engine
+        face_engine.train_engine()
+        
+        # Update logs with the new name
+        db_data = load_db()
+        
+        base_old_name = os.path.splitext(filename)[0].split('__')[0].replace('_', ' ')
+        
+        for log in db_data.get("logs", []):
+            if log.get("name") == base_old_name or log.get("image") == filename:
+                log["name"] = new_name
+                log["image"] = new_filename
+                
+        save_db(db_data)
+        
+        # Render success page
+        html_content = f"""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Name Updated - Smart Home Intruder Detection Remote</title>
+            <style>
+                :root {{
+                    --primary: #10b981;
+                    --bg: #0f172a;
+                    --card-bg: #1e293b;
+                    --text: #f8fafc;
+                    --text-muted: #94a3b8;
+                }}
+                body {{
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    background-color: var(--bg);
+                    color: var(--text);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 100vh;
+                    margin: 0;
+                }}
+                .card {{
+                    background-color: var(--card-bg);
+                    border-radius: 16px;
+                    padding: 40px;
+                    max-width: 400px;
+                    width: 100%;
+                    text-align: center;
+                    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+                }}
+                h1 {{
+                    font-size: 1.8rem;
+                    margin-top: 0;
+                    margin-bottom: 8px;
+                }}
+                p {{
+                    color: var(--text-muted);
+                    font-size: 0.95rem;
+                    line-height: 1.5;
+                    margin-bottom: 30px;
+                }}
+                .success-icon {{
+                    font-size: 4rem;
+                    margin-bottom: 20px;
+                }}
+                .btn {{
+                    background-color: var(--primary);
+                    color: white;
+                    border: none;
+                    padding: 12px 24px;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    display: inline-block;
+                    transition: opacity 0.2s;
+                }}
+                .btn:hover {{
+                    opacity: 0.9;
+                }}
+            </style>
+        </head>
+        <body>
+            <div class="card">
+                <div class="success-icon">✅</div>
+                <h1>Name Registered!</h1>
+                <p>The visitor has been successfully registered under the name <strong>"{new_name}"</strong>. Next time they are seen at the camera, they will be recognized automatically.</p>
+                <a href="/" class="btn">Go to Dashboard</a>
+            </div>
+        </body>
+        </html>
+        """
+        return html_content
+    except Exception as e:
+        print(f"Error in remote_rename: {e}")
+        return f"""
+        <div style="font-family: sans-serif; text-align: center; padding: 40px; color: #ef4444;">
+            <h2>❌ Server Side Error</h2>
+            <p>{str(e)}</p>
+            <p>Please check the server logs for more details.</p>
+        </div>
+        """, 500
+
+@app.route('/remote_action/deny/<filename>', methods=['GET'])
+def remote_deny(filename):
+    try:
+        intruder_path = os.path.join(INTRUDERS_DIR, filename)
+        if not os.path.exists(intruder_path):
+            return f"<h3>Error: Image file {filename} not found or has been cleared.</h3>", 404
+            
+        # Log the action
+        timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        db_data = load_db()
+        
+        # Update log entry for this intruder to mark it as explicitly denied
+        for log in reversed(db_data.get("logs", [])):
+            if log.get("image") == filename:
+                log["action"] = "Access Denied Remotely via Email"
+                break
+                
+        # Add message log
+        msg_content = f"🚨 Smart Home Intruder Detection Remote: Owner explicitly DENIED access to guest."
+        if "messages" not in db_data:
+            db_data["messages"] = []
+        db_data["messages"].append({
+            "timestamp": timestamp_str,
+            "type": "EMAIL",
+            "recipient": "In-App Console",
+            "content": msg_content,
+            "status": "Warning"
+        })
+        save_db(db_data)
+        
+        # Render confirmation page with a nice modern UI
+        html_content = f"""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Access Denied - Smart Home Intruder Detection Remote</title>
+            <style>
+                :root {{
+                    --danger: #ef4444;
+                    --bg: #0f172a;
+                    --card-bg: #1e293b;
+                    --text: #f8fafc;
+                    --text-muted: #94a3b8;
+                }}
+                body {{
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    background-color: var(--bg);
+                    color: var(--text);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-height: 100vh;
+                    margin: 0;
+                }}
+                .card {{
+                    background-color: var(--card-bg);
+                    border-radius: 16px;
+                    padding: 40px;
+                    max-width: 400px;
+                    width: 100%;
+                    text-align: center;
+                    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+                }}
+                .badge {{
+                    display: inline-block;
+                    background-color: rgba(239, 68, 68, 0.1);
+                    color: var(--danger);
+                    padding: 6px 12px;
+                    border-radius: 9999px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    margin-bottom: 16px;
+                }}
+                h1 {{
+                    font-size: 1.8rem;
+                    margin-top: 0;
+                    margin-bottom: 8px;
+                }}
+                p {{
+                    color: var(--text-muted);
+                    font-size: 0.95rem;
+                    line-height: 1.5;
+                    margin-bottom: 30px;
+                }}
+                .visitor-img {{
+                    width: 180px;
+                    height: 180px;
+                    object-fit: cover;
+                    border-radius: 12px;
+                    border: 4px solid var(--danger);
+                    margin: 0 auto 24px auto;
+                }}
+                .btn {{
+                    background-color: var(--danger);
+                    color: white;
+                    border: none;
+                    padding: 12px 24px;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    display: inline-block;
+                    transition: opacity 0.2s;
+                    width: 80%;
+                }}
+                .btn:hover {{
+                    opacity: 0.9;
+                }}
+            </style>
+        </head>
+        <body>
+            <div class="card">
+                <span class="badge">🔴 ACCESS DENIED</span>
+                <h1>Access Denied</h1>
+                <p>You have explicitly denied access for this visitor. The alert logs have been updated.</p>
+                <img class="visitor-img" src="/data/intruders/{filename}" alt="Visitor Photo">
+                <div>
+                    <a href="/" class="btn">Go to Dashboard</a>
+                </div>
+            </div>
+        </body>
+        </html>
+        """
+        return html_content
+    except Exception as e:
+        print(f"Error in remote_deny: {e}")
+        return f"""
+        <div style="font-family: sans-serif; text-align: center; padding: 40px; color: #ef4444;">
+            <h2>❌ Server Side Error</h2>
+            <p>{str(e)}</p>
+            <p>Please check the server logs for more details.</p>
+        </div>
+        """, 500
 
 # Server-Sent Events endpoint for real-time notifications
 @app.route('/event_stream')

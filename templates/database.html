@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Face Registry - Aura Shield{% endblock %}
+{% block title %}Face Registry - Smart Home Intruder Detection{% endblock %}
 
 {% block content %}
 <div class="header">
@@ -64,7 +64,7 @@
                         📸 Take Snapshot
                     </button>
                     <input type="hidden" id="captured_image_data" name="captured_image_data">
-                    <div id="capture-success-badge" class="badge badge-success" style="display:none; margin-top:8px;">Snapshot captured!</div>
+                    <div id="capture-success-badge" class="badge" style="display:none; margin-top:8px; padding:6px 12px;">Waiting...</div>
                 </div>
 
                 <div style="margin-top:30px;">
@@ -94,12 +94,14 @@
             {% else %}
             <div class="user-grid">
                 {% for face in known_faces %}
-                <div class="user-card">
-                    <img class="user-avatar" src="{{ url_for('get_known_face_image', filename=face.image) }}" alt="{{ face.name }}">
-                    <div class="user-name">{{ face.name }}</div>
-                    <div class="user-status">Authorized</div>
-                    <form action="{{ url_for('delete_user', filename=face.image) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this face?');">
-                        <button type="submit" class="delete-user-btn" title="Delete User">&times;</button>
+                <div class="user-card" style="position:relative; padding:20px; background-color:rgba(30,41,59,0.5); border-radius:12px; text-align:center;">
+                    <img class="user-avatar" src="{{ url_for('get_known_face_image', filename=face.image) }}" alt="{{ face.name }}" style="width:90px; height:90px; border-radius:50%; object-fit:cover; border: 3px solid var(--primary); margin:0 auto 12px;">
+                    <div class="user-name" style="font-weight:600; font-size:1.05rem;">{{ face.name }}</div>
+                    <div class="user-status" style="background-color:rgba(16,185,129,0.12); color:var(--primary); padding:4px 8px; border-radius:9999px; font-size:0.75rem; font-weight:600; display:inline-block; margin-top:6px;">
+                        Authorized ({{ face.count }} {% if face.count == 1 %}sample{% else %}samples{% endif %})
+                    </div>
+                    <form action="{{ url_for('delete_user', username=face.name) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user and all their sample images?');" style="margin-top:16px;">
+                        <button type="submit" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem; width:100%; border:1px solid rgba(239,68,68,0.3); color:#ef4444; background:none;">Delete User</button>
                     </form>
                 </div>
                 {% endfor %}
@@ -116,8 +118,7 @@
         const uploadGrp = document.getElementById('upload-group');
         const captureGrp = document.getElementById('capture-group');
         const uploadRadioLabel = document.querySelector('label[for="userimage"]');
-        const captureRadioLabel = document.getElementById('capture-label');
-
+        
         if (mode === 'upload') {
             uploadGrp.style.display = 'block';
             captureGrp.style.display = 'none';
@@ -132,23 +133,48 @@
         }
     }
 
-    // Capture dynamic image from the video feed stream
+    // Capture dynamic image from the video feed stream by fetching it from the backend server
     function captureSnapshot() {
-        const canvas = document.createElement('canvas');
-        const img = document.getElementById('capture-preview');
+        const username = document.getElementById('username').value.trim();
+        if (!username) {
+            alert('Please enter the user\'s Full Name first.');
+            return;
+        }
         
-        // Match natural size or fallback
-        canvas.width = img.naturalWidth || 640;
-        canvas.height = img.naturalHeight || 480;
+        const badge = document.getElementById('capture-success-badge');
+        badge.style.display = 'inline-block';
+        badge.className = 'badge';
+        badge.innerText = 'Capturing snapshot from camera...';
+        badge.style.backgroundColor = 'rgba(255,255,255,0.1)';
+        badge.style.color = '#fff';
         
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        
-        // Convert to base64 jpeg
-        const dataUrl = canvas.toDataURL('image/jpeg');
-        document.getElementById('captured_image_data').value = dataUrl;
-        
-        document.getElementById('capture-success-badge').style.display = 'inline-block';
+        // Fetch current frame from the server instead of capturing from canvas
+        fetch('/capture_current_frame')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Camera feed is not ready.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.image) {
+                    document.getElementById('captured_image_data').value = data.image;
+                    badge.style.backgroundColor = 'rgba(16,185,129,0.15)';
+                    badge.style.color = 'var(--primary)';
+                    badge.innerText = 'Snapshot captured successfully!';
+                } else {
+                    badge.style.backgroundColor = 'rgba(239,68,68,0.15)';
+                    badge.style.color = '#ef4444';
+                    badge.innerText = 'Error: ' + (data.error || 'Unknown error');
+                }
+            })
+            .catch(error => {
+                console.error('Error capturing snapshot:', error);
+                badge.style.backgroundColor = 'rgba(239,68,68,0.15)';
+                badge.style.color = '#ef4444';
+                badge.innerText = 'Failed to capture snapshot from webcam.';
+                alert('Failed to capture snapshot from webcam. Please check that the camera feed is active.');
+            });
     }
 
     // Set validation on page load
