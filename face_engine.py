@@ -14,8 +14,14 @@ if hasattr(sys.stderr, 'reconfigure'):
 # Suppress TensorFlow logging output clutter
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 
-print("Initializing DeepFace Recognition Engine...")
-from deepface import DeepFace
+try:
+    print("Initializing DeepFace Recognition Engine...")
+    from deepface import DeepFace
+    DEEPFACE_AVAILABLE = True
+except ImportError:
+    print("DeepFace not installed. Running in lightweight OpenCV-only mode.")
+    DeepFace = None
+    DEEPFACE_AVAILABLE = False
 
 class FaceEngine:
     def __init__(self, data_dir):
@@ -35,7 +41,7 @@ class FaceEngine:
             
         self.registered_embeddings = {}
         self.is_trained = False
-        self.recognizer = "DeepFace" # Backward compatibility with verify_system.py check
+        self.recognizer = "DeepFace" if DEEPFACE_AVAILABLE else "OpenCV-Lightweight"
         self.train_engine()
 
     def cosine_distance(self, v1, v2):
@@ -51,6 +57,12 @@ class FaceEngine:
 
     def train_engine(self):
         """Load images from known_faces directory and extract their VGG-Face embeddings."""
+        if not DEEPFACE_AVAILABLE:
+            self.is_trained = False
+            self.registered_embeddings = {}
+            print("DeepFace unavailable; skipping embedding extraction.")
+            return False
+
         with self.lock:
             # Find all images in the known_faces directory
             valid_extensions = ('.jpg', '.jpeg', '.png')
@@ -137,7 +149,7 @@ class FaceEngine:
                 confidence = 0.0
                 color = (0, 0, 255) # Red for Unknown/Intruder
                 
-                if self.is_trained and self.registered_embeddings:
+                if DEEPFACE_AVAILABLE and self.is_trained and self.registered_embeddings:
                     # Crop face from color frame (VGG-Face model expects 3-channel BGR color input)
                     face_roi = frame[y:y+h, x:x+w]
                     if face_roi.size > 0 and face_roi.shape[0] > 0 and face_roi.shape[1] > 0:
