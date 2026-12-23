@@ -24,16 +24,16 @@
                     <button class="btn btn-secondary" id="enable-browser-cam-btn" style="padding: 4px 10px; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;" onclick="startBrowserWebcam()">
                         📷 Use My Webcam
                     </button>
-                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="resolution-info">640 x 480 | 30 FPS</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="resolution-info">320 x 240 | Optimized</span>
                 </div>
             </div>
             
             <div class="video-stream-container">
                 <img id="video-feed-img" src="{{ url_for('video_feed') }}" class="video-stream-img" alt="Surveillance Stream" onerror="handleStreamError()">
                 
-                <!-- Hidden elements for local browser camera streaming -->
+                <!-- Hidden elements for local browser camera streaming (320x240 for low latency) -->
                 <video id="client-webcam-video" style="display: none;" autoplay playsinline></video>
-                <canvas id="client-webcam-canvas" style="display: none;" width="640" height="480"></canvas>
+                <canvas id="client-webcam-canvas" style="display: none;" width="320" height="240"></canvas>
                 
                 <div id="video-fallback" class="video-placeholder" style="display: none;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -168,23 +168,24 @@
         document.getElementById('system-status').style.background = 'rgba(244, 63, 94, 0.1)';
     }
 
-    function retryStream() {
+        function retryStream() {
         const img = document.getElementById('video-feed-img');
         const fallback = document.getElementById('video-fallback');
         const statusBadge = document.getElementById('system-status');
         
         fallback.style.display = 'none';
         img.style.display = 'block';
+        img.onerror = handleStreamError;
         img.src = "{{ url_for('video_feed') }}?t=" + new Date().getTime();
         
         statusBadge.innerText = 'System Live';
-        statusBadge.style.borderColor = 'var(--danger)';
-        statusBadge.style.color = 'var(--danger)';
-        statusBadge.style.background = 'rgba(244, 63, 94, 0.1)';
+        statusBadge.style.borderColor = 'var(--success)';
+        statusBadge.style.color = 'var(--success)';
+        statusBadge.style.background = 'rgba(16, 185, 129, 0.1)';
     }
 
     let clientStream = null;
-    let streamInterval = null;
+    let isStreamingActive = false;
 
     async function startBrowserWebcam() {
         const video = document.getElementById('client-webcam-video');
@@ -198,16 +199,16 @@
             img.onerror = null;
             img.src = "";
             
-            // Request user webcam
+            // Request user webcam (320x240 for fast network transmission)
             clientStream = await navigator.mediaDevices.getUserMedia({ 
                 video: { 
-                    width: { ideal: 640 }, 
-                    height: { ideal: 480 } 
+                    width: { ideal: 320 }, 
+                    height: { ideal: 240 } 
                 } 
             });
             
             video.srcObject = clientStream;
-            video.play();
+            await video.play();
             
             fallback.style.display = 'none';
             img.style.display = 'block';
@@ -216,51 +217,54 @@
             btn.innerText = "🔌 Stop Browser Cam";
             btn.onclick = stopBrowserWebcam;
             
-            // Start streaming loop to server
-            startStreamingLoop();
+            // Start sequential low-latency streaming loop
+            isStreamingActive = true;
+            processNextFrame();
             
         } catch (err) {
             console.error("Error accessing local webcam:", err);
             alert("Could not access your webcam. Please verify camera permissions in your browser.");
-            retryStream(); // fallback
+            retryStream();
         }
     }
 
     function stopBrowserWebcam() {
+        const video = document.getElementById('client-webcam-video');
+        const img = document.getElementById('video-feed-img');
         const btn = document.getElementById('enable-browser-cam-btn');
         const headerTitle = document.getElementById('feed-header-title');
         
-        if (streamInterval) {
-            clearInterval(streamInterval);
-            streamInterval = null;
-        }
+        // Immediately halt loop so in-flight responses are ignored
+        isStreamingActive = false;
         
         if (clientStream) {
             clientStream.getTracks().forEach(track => track.stop());
             clientStream = null;
         }
         
+        video.srcObject = null;
+        img.src = ""; // Clear frozen frame immediately
+        
         btn.innerText = "📷 Use My Webcam";
         btn.onclick = startBrowserWebcam;
         headerTitle.innerHTML = `<span style="color:var(--primary);">●</span> Active Camera Feed`;
         
-        retryStream(); // fallback
+        retryStream();
     }
 
-    function startStreamingLoop() {
+    async function processNextFrame() {
+        if (!isStreamingActive) return;
+
         const video = document.getElementById('client-webcam-video');
         const canvas = document.getElementById('client-webcam-canvas');
         const ctx = canvas.getContext('2d');
         const img = document.getElementById('video-feed-img');
         
-        streamInterval = setInterval(async () => {
-            if (video.paused || video.ended) return;
-            
-            // Draw frame to canvas
+        if (video.readyState >= 2 && !video.paused && !video.ended) {
             ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
             
-            // base64 compression (60% quality)
-            const base64Img = canvas.toDataURL('image/jpeg', 0.6);
+            // 50% JPEG quality on 320x240 reduces payload by ~75%
+            const base64Img = canvas.toDataURL('image/jpeg', 0.5);
             
             try {
                 const response = await fetch("{{ url_for('process_frame') }}", {
@@ -271,16 +275,22 @@
                     body: JSON.stringify({ image: base64Img })
                 });
                 
-                if (response.ok) {
+                // Only update UI if user hasn't clicked Stop while request was in flight
+                if (response.ok && isStreamingActive) {
                     const data = await response.json();
-                    if (data.image) {
-                        img.src = data.image; // Set the annotated frame returned by server
+                    if (data.image && isStreamingActive) {
+                        img.src = data.image;
                     }
                 }
             } catch (err) {
                 console.error("Frame upload loop error:", err);
             }
-        }, 130); // ~8 FPS
+        }
+
+        // Schedule next frame only after current one finishes (prevents queue buildup)
+        if (isStreamingActive) {
+            setTimeout(processNextFrame, 80);
+        }
     }
 
     // Dynamic Updates when receiving SSE events
@@ -317,3 +327,4 @@
     };
 </script>
 {% endblock %}
+
