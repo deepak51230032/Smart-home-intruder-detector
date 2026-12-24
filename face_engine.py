@@ -168,7 +168,7 @@ class FaceEngine:
             if DEEPFACE_AVAILABLE:
                 distance_limit = (100 - threshold) * 0.0067
             else:
-                distance_limit = (100 - threshold) * 0.0075
+                distance_limit = (100 - threshold) * 0.011
             
             for (x, y, w, h) in faces:
                 name = "Unknown"

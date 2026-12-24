@@ -617,12 +617,23 @@ def index():
 @app.route('/dashboard')
 def dashboard():
     db_data = load_db()
-    known_faces = db_data.get("known_faces", [])
     logs = db_data.get("logs", [])
     settings = db_data.get("settings", {})
     
-    # Get statistics
-    registered_count = len(known_faces)
+    # Sync registered users directly from KNOWN_FACES_DIR folder
+    valid_ext = ('.jpg', '.jpeg', '.png')
+    image_files = [f for f in os.listdir(KNOWN_FACES_DIR) if f.lower().endswith(valid_ext)] if os.path.exists(KNOWN_FACES_DIR) else []
+    unique_users = set()
+    for f in image_files:
+        base = os.path.splitext(f)[0]
+        uname = base.split('__')[0].replace('_', ' ') if '__' in base else base.split('_')[0].replace('-', ' ')
+        unique_users.add(uname)
+        
+    # Ensure face_engine is trained if files exist
+    if unique_users and not face_engine.is_trained:
+        face_engine.train_engine()
+        
+    registered_count = len(unique_users)
     intruder_count = sum(1 for log in logs if log.get("is_intruder"))
     recent_intruders = [log for log in logs if log.get("is_intruder")][-5:]
     recent_intruders.reverse() # Show newest first
@@ -633,10 +644,6 @@ def dashboard():
                            intruder_count=intruder_count,
                            email_notifications=settings.get("email_notifications", False),
                            recent_intruders=recent_intruders)
-
-@app.route('/video_feed')
-def video_feed():
-    return Response(generate_video_stream(), mimetype='multipart/x-mixed-replace; boundary=frame')
 
 @app.route('/database')
 def database():
@@ -848,6 +855,15 @@ def process_frame():
         settings = db_data.get("settings", {})
         detection_enabled = settings.get("intruder_detection_enabled", True)
         threshold = settings.get("recognition_threshold", 40)
+
+        # Ensure face_engine stays synced with KNOWN_FACES_DIR across workers
+        valid_ext = ('.jpg', '.jpeg', '.png')
+        has_saved_faces = (
+            os.path.exists(KNOWN_FACES_DIR)
+            and any(f.lower().endswith(valid_ext) for f in os.listdir(KNOWN_FACES_DIR))
+        )
+        if not face_engine.is_trained and has_saved_faces:
+            face_engine.train_engine()
         
         # Process frame
         annotated_frame, detections = face_engine.detect_and_recognize(frame, threshold)
@@ -905,6 +921,7 @@ def process_frame():
     except Exception as e:
         print(f"Error processing client frame: {e}")
         return jsonify({"error": str(e)}), 500
+
 
 @app.route('/clear_messages', methods=['POST'])
 def clear_messages():
