@@ -55,14 +55,21 @@
                     <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Upload a clear, front-facing photo of the person's face.</p>
                 </div>
 
-                <!-- Mode B: Capture Snapshot -->
+                <!-- Mode B: Capture Snapshot via Browser Webcam -->
                 <div class="form-group" id="capture-group" style="display:none; text-align:center;">
-                    <div class="video-stream-container" style="aspect-ratio:4/3; max-width:320px; margin: 0 auto 12px; border-radius:8px;">
-                        <img id="capture-preview" src="{{ url_for('video_feed') }}" class="video-stream-img" alt="Camera Feed">
+                    <div class="video-stream-container" style="aspect-ratio:4/3; max-width:320px; margin: 0 auto 12px; border-radius:8px; position:relative; overflow:hidden;">
+                        <video id="registry-webcam-video" class="video-stream-img" autoplay playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+                        <img id="captured-snapshot-preview" class="video-stream-img" alt="Captured Snapshot" style="display:none; width:100%; height:100%; object-fit:cover;">
+                        <canvas id="registry-webcam-canvas" width="640" height="480" style="display:none;"></canvas>
                     </div>
-                    <button type="button" class="btn btn-secondary" onclick="captureSnapshot()" style="padding: 8px 16px; font-size: 0.85rem;">
-                        📸 Take Snapshot
-                    </button>
+                    <div style="display:flex; gap:8px; justify-content:center;">
+                        <button type="button" id="take-snapshot-btn" class="btn btn-secondary" onclick="captureSnapshot()" style="padding: 8px 16px; font-size: 0.85rem;">
+                            📸 Take Snapshot
+                        </button>
+                        <button type="button" id="retake-snapshot-btn" class="btn btn-secondary" onclick="retakeSnapshot()" style="display:none; padding: 8px 16px; font-size: 0.85rem;">
+                            🔄 Retake
+                        </button>
+                    </div>
                     <input type="hidden" id="captured_image_data" name="captured_image_data">
                     <div id="capture-success-badge" class="badge" style="display:none; margin-top:8px; padding:6px 12px;">Waiting...</div>
                 </div>
@@ -114,12 +121,52 @@
 
 {% block scripts %}
 <script>
+    let registryStream = null;
+
+    async function startRegistryWebcam() {
+        const video = document.getElementById('registry-webcam-video');
+        const previewImg = document.getElementById('captured-snapshot-preview');
+        const badge = document.getElementById('capture-success-badge');
+
+        previewImg.style.display = 'none';
+        video.style.display = 'block';
+        document.getElementById('take-snapshot-btn').style.display = 'inline-block';
+        document.getElementById('retake-snapshot-btn').style.display = 'none';
+
+        try {
+            if (!registryStream) {
+                registryStream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: { ideal: 640 }, height: { ideal: 480 } }
+                });
+            }
+            video.srcObject = registryStream;
+            await video.play();
+        } catch (err) {
+            console.error('Error accessing webcam:', err);
+            badge.style.display = 'inline-block';
+            badge.style.backgroundColor = 'rgba(239,68,68,0.15)';
+            badge.style.color = '#ef4444';
+            badge.innerText = 'Camera permission denied or webcam unavailable.';
+        }
+    }
+
+    function stopRegistryWebcam() {
+        const video = document.getElementById('registry-webcam-video');
+        if (registryStream) {
+            registryStream.getTracks().forEach(track => track.stop());
+            registryStream = null;
+        }
+        if (video) {
+            video.srcObject = null;
+        }
+    }
+
     function toggleInputMode(mode) {
         const uploadGrp = document.getElementById('upload-group');
         const captureGrp = document.getElementById('capture-group');
-        const uploadRadioLabel = document.querySelector('label[for="userimage"]');
         
         if (mode === 'upload') {
+            stopRegistryWebcam();
             uploadGrp.style.display = 'block';
             captureGrp.style.display = 'none';
             document.getElementById('userimage').required = true;
@@ -130,56 +177,59 @@
             captureGrp.style.display = 'block';
             document.getElementById('userimage').required = false;
             document.getElementById('userimage').value = '';
+            startRegistryWebcam();
         }
     }
 
-    // Capture dynamic image from the video feed stream by fetching it from the backend server
-    function captureSnapshot() {
+        function captureSnapshot() {
         const username = document.getElementById('username').value.trim();
         if (!username) {
             alert('Please enter the user\'s Full Name first.');
             return;
         }
-        
+
+        const video = document.getElementById('registry-webcam-video');
+        const canvas = document.getElementById('registry-webcam-canvas');
+        const previewImg = document.getElementById('captured-snapshot-preview');
         const badge = document.getElementById('capture-success-badge');
+
+        if (!registryStream || video.readyState < 2) {
+            alert('Webcam is not ready yet. Please allow camera permission.');
+            return;
+        }
+
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const base64Data = canvas.toDataURL('image/jpeg', 0.9);
+        document.getElementById('captured_image_data').value = base64Data;
+
+        // Freeze preview on captured image and show Retake button
+        previewImg.src = base64Data;
+        video.style.display = 'none';
+        previewImg.style.display = 'block';
+        document.getElementById('take-snapshot-btn').style.display = 'none';
+        document.getElementById('retake-snapshot-btn').style.display = 'inline-block';
+
         badge.style.display = 'inline-block';
-        badge.className = 'badge';
-        badge.innerText = 'Capturing snapshot from camera...';
-        badge.style.backgroundColor = 'rgba(255,255,255,0.1)';
-        badge.style.color = '#fff';
-        
-        // Fetch current frame from the server instead of capturing from canvas
-        fetch('/capture_current_frame')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Camera feed is not ready.');
-                }
-                return response.json();
-            })
-            .then(data => {
-                if (data.image) {
-                    document.getElementById('captured_image_data').value = data.image;
-                    badge.style.backgroundColor = 'rgba(16,185,129,0.15)';
-                    badge.style.color = 'var(--primary)';
-                    badge.innerText = 'Snapshot captured successfully!';
-                } else {
-                    badge.style.backgroundColor = 'rgba(239,68,68,0.15)';
-                    badge.style.color = '#ef4444';
-                    badge.innerText = 'Error: ' + (data.error || 'Unknown error');
-                }
-            })
-            .catch(error => {
-                console.error('Error capturing snapshot:', error);
-                badge.style.backgroundColor = 'rgba(239,68,68,0.15)';
-                badge.style.color = '#ef4444';
-                badge.innerText = 'Failed to capture snapshot from webcam.';
-                alert('Failed to capture snapshot from webcam. Please check that the camera feed is active.');
-            });
+        badge.style.backgroundColor = 'rgba(16,185,129,0.15)';
+        badge.style.color = 'var(--primary)';
+        badge.innerText = 'Snapshot captured successfully! Click Save and Train System.';
     }
 
-    // Set validation on page load
+    function retakeSnapshot() {
+        document.getElementById('captured_image_data').value = '';
+        document.getElementById('capture-success-badge').style.display = 'none';
+        startRegistryWebcam();
+    }
+
+    window.addEventListener('beforeunload', stopRegistryWebcam);
+
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('userimage').required = true;
     });
 </script>
 {% endblock %}
+
