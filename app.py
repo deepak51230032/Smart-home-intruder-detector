@@ -645,6 +645,98 @@ def dashboard():
                            email_notifications=settings.get("email_notifications", False),
                            recent_intruders=recent_intruders)
 
+@app.route('/video_feed')
+def video_feed():
+    return Response(generate_video_stream(), mimetype='multipart/x-mixed-replace; boundary=frame')
+
+@app.route('/process_frame', methods=['POST'])
+def process_frame():
+    data = request.get_json()
+    if not data or 'image' not in data:
+        return jsonify({"error": "No image data"}), 400
+        
+    try:
+        # Decode base64 image
+        image_data = re.sub('^data:image/.+;base64,', '', data['image'])
+        img_bytes = base64.b64decode(image_data)
+        np_arr = np.frombuffer(img_bytes, np.uint8)
+        frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+        
+        if frame is None:
+            return jsonify({"error": "Decode failed"}), 400
+            
+        timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        db_data = load_db()
+        settings = db_data.get("settings", {})
+        detection_enabled = settings.get("intruder_detection_enabled", True)
+        threshold = settings.get("recognition_threshold", 40)
+
+        # Ensure face_engine stays synced with KNOWN_FACES_DIR across workers
+        valid_ext = ('.jpg', '.jpeg', '.png')
+        has_saved_faces = (
+            os.path.exists(KNOWN_FACES_DIR)
+            and any(f.lower().endswith(valid_ext) for f in os.listdir(KNOWN_FACES_DIR))
+        )
+        if not face_engine.is_trained and has_saved_faces:
+            face_engine.train_engine()
+        
+        # Process frame
+        annotated_frame, detections = face_engine.detect_and_recognize(frame, threshold)
+        
+        # Determine Status, Access, Delay: Prioritize Authorized detections
+        has_intruder = False
+        has_authorized = False
+        authorized_name = ""
+        authorized_confidence = 0
+        
+        for det in detections:
+            if det["is_intruder"]:
+                has_intruder = True
+            else:
+                has_authorized = True
+                if det["confidence"] > authorized_confidence:
+                    authorized_confidence = det["confidence"]
+                    authorized_name = det["name"]
+                    
+        delay = get_current_delay()
+        
+        if has_authorized:
+            status = "AUTHORIZED ACCESS"
+            access = f"Granted ({authorized_name})"
+            
+            filename = f"{authorized_name.replace(' ', '_')}.jpg"
+            files = os.listdir(KNOWN_FACES_DIR)
+            matching = [f for f in files if f.startswith(authorized_name.replace(' ', '_') + "__") or f.startswith(authorized_name.replace(' ', '_') + ".")]
+            filename = matching[0] if matching else "default.jpg"
+            
+            trigger_known_face_log(authorized_name, authorized_confidence, filename, timestamp_str)
+        elif has_intruder:
+            status = "INTRUDER DETECTED"
+            access = "Denied"
+            if detection_enabled:
+                draw_hud(annotated_frame, status, access, delay)
+                trigger_intruder_alert(annotated_frame, timestamp_str)
+        else:
+            status = "SECURE"
+            access = "Idle"
+            
+        # Draw HUD on frame
+        draw_hud(annotated_frame, status, access, delay)
+        
+        # Encode annotated frame back to base64
+        _, buffer = cv2.imencode('.jpg', annotated_frame)
+        encoded_img = base64.b64encode(buffer).decode('utf-8')
+        
+        return jsonify({
+            "image": f"data:image/jpeg;base64,{encoded_img}",
+            "status": status,
+            "access": access,
+            "delay": delay
+        })
+    except Exception as e:
+        print(f"Error processing client frame: {e}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/database')
 def database():
     db_data = load_db()
@@ -833,95 +925,6 @@ def capture_current_frame():
         _, buffer = cv2.imencode('.jpg', latest_frame)
         encoded_img = base64.b64encode(buffer).decode('utf-8')
         return jsonify({"image": f"data:image/jpeg;base64,{encoded_img}"})
-
-@app.route('/process_frame', methods=['POST'])
-def process_frame():
-    data = request.get_json()
-    if not data or 'image' not in data:
-        return jsonify({"error": "No image data"}), 400
-        
-    try:
-        # Decode base64 image
-        image_data = re.sub('^data:image/.+;base64,', '', data['image'])
-        img_bytes = base64.b64decode(image_data)
-        np_arr = np.frombuffer(img_bytes, np.uint8)
-        frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
-        
-        if frame is None:
-            return jsonify({"error": "Decode failed"}), 400
-            
-        timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        db_data = load_db()
-        settings = db_data.get("settings", {})
-        detection_enabled = settings.get("intruder_detection_enabled", True)
-        threshold = settings.get("recognition_threshold", 40)
-
-        # Ensure face_engine stays synced with KNOWN_FACES_DIR across workers
-        valid_ext = ('.jpg', '.jpeg', '.png')
-        has_saved_faces = (
-            os.path.exists(KNOWN_FACES_DIR)
-            and any(f.lower().endswith(valid_ext) for f in os.listdir(KNOWN_FACES_DIR))
-        )
-        if not face_engine.is_trained and has_saved_faces:
-            face_engine.train_engine()
-        
-        # Process frame
-        annotated_frame, detections = face_engine.detect_and_recognize(frame, threshold)
-        
-        # Determine Status, Access, Delay: Prioritize Authorized detections
-        has_intruder = False
-        has_authorized = False
-        authorized_name = ""
-        authorized_confidence = 0
-        
-        for det in detections:
-            if det["is_intruder"]:
-                has_intruder = True
-            else:
-                has_authorized = True
-                if det["confidence"] > authorized_confidence:
-                    authorized_confidence = det["confidence"]
-                    authorized_name = det["name"]
-                    
-        delay = get_current_delay()
-        
-        if has_authorized:
-            status = "AUTHORIZED ACCESS"
-            access = f"Granted ({authorized_name})"
-            
-            filename = f"{authorized_name.replace(' ', '_')}.jpg"
-            files = os.listdir(KNOWN_FACES_DIR)
-            matching = [f for f in files if f.startswith(authorized_name.replace(' ', '_') + "__") or f.startswith(authorized_name.replace(' ', '_') + ".")]
-            filename = matching[0] if matching else "default.jpg"
-            
-            trigger_known_face_log(authorized_name, authorized_confidence, filename, timestamp_str)
-        elif has_intruder:
-            status = "INTRUDER DETECTED"
-            access = "Denied"
-            if detection_enabled:
-                draw_hud(annotated_frame, status, access, delay)
-                trigger_intruder_alert(annotated_frame, timestamp_str)
-        else:
-            status = "SECURE"
-            access = "Idle"
-            
-        # Draw HUD on frame
-        draw_hud(annotated_frame, status, access, delay)
-        
-        # Encode annotated frame back to base64
-        _, buffer = cv2.imencode('.jpg', annotated_frame)
-        encoded_img = base64.b64encode(buffer).decode('utf-8')
-        
-        return jsonify({
-            "image": f"data:image/jpeg;base64,{encoded_img}",
-            "status": status,
-            "access": access,
-            "delay": delay
-        })
-    except Exception as e:
-        print(f"Error processing client frame: {e}")
-        return jsonify({"error": str(e)}), 500
-
 
 @app.route('/clear_messages', methods=['POST'])
 def clear_messages():
