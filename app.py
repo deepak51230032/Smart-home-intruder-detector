@@ -526,10 +526,8 @@ def camera_stream_loop():
                     
                     mock_status = "INTRUDER DETECTED"
                     mock_access = "Denied"
-                    
-                    if detection_enabled:
-                        draw_hud(frame, mock_status, mock_access, mock_delay)
-                        trigger_intruder_alert(frame, timestamp_str)
+                    draw_hud(frame, mock_status, mock_access, mock_delay)
+
             
             # Draw HUD on the frame
             if mock_face_type == 0 or mock_face_type == 1:
@@ -699,8 +697,14 @@ def process_frame():
                     authorized_name = det["name"]
                     
         delay = get_current_delay()
-        
-        if has_authorized:
+
+        if has_intruder:
+            status = "INTRUDER DETECTED"
+            access = f"Denied (Intruder with {authorized_name})" if has_authorized else "Denied"
+            if detection_enabled:
+                draw_hud(annotated_frame, status, access, delay)
+                trigger_intruder_alert(annotated_frame, timestamp_str)
+        elif has_authorized:
             status = "AUTHORIZED ACCESS"
             access = f"Granted ({authorized_name})"
             
@@ -710,16 +714,11 @@ def process_frame():
             filename = matching[0] if matching else "default.jpg"
             
             trigger_known_face_log(authorized_name, authorized_confidence, filename, timestamp_str)
-        elif has_intruder:
-            status = "INTRUDER DETECTED"
-            access = "Denied"
-            if detection_enabled:
-                draw_hud(annotated_frame, status, access, delay)
-                trigger_intruder_alert(annotated_frame, timestamp_str)
         else:
             status = "SECURE"
             access = "Idle"
-            
+
+
         # Draw HUD on frame
         draw_hud(annotated_frame, status, access, delay)
         
