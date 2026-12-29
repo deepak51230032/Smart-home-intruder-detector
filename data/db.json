@@ -1,7 +1,7 @@
 {
   "settings": {
     "intruder_detection_enabled": true,
-    "recognition_threshold": 45,
+    "recognition_threshold": 40,
     "email_notifications": true,
     "email_smtp_server": "smtp.gmail.com",
     "email_smtp_port": 587,
@@ -16,7 +16,7 @@
     "server_url": ""
   },
   "known_faces": [
-    "Allowed Guest"
+    "Deepakkeshri"
   ],
   "logs": [
     {
@@ -3073,6 +3073,1142 @@
       "name": "Allowed Guest",
       "confidence": 92,
       "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:16",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-27-16.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:31",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-27-31.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:46",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-27-46.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:01",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-28-01.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:16",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-28-16.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:31",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-28-31.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:46",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-28-46.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:01",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-29-01.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:16",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-29-16.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:31",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-29-31.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:47",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-29-47.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:02",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-30-02.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:17",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-30-17.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:32",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-30-32.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:34:20",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-34-20.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:07",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-35-07.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:23",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-35-23.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:38",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-35-38.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:04",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-36-04.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:29",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-36-29.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:51",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-36-51.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:06",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-37-06.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:21",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-37-21.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:37",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-37-37.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:52",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-37-52.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:38:07",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-38-07.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:38:23",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-38-23.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:40:51",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:41:26",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-41-26.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:41:41",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-41-41.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:11",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-42-11.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:26",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-42-26.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:41",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-42-41.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:51",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:43:14",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-43-14.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:44:51",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:46:52",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:51",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-48-51.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:52",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:53",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 61,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:49:07",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-49-07.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:49:26",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-49-26.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:50:50",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-50-50.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:50:52",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:51:06",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 61,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:52:53",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:02",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-53-02.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:10",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 61,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:17",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_16-53-17.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 16:54:53",
+      "is_intruder": false,
+      "name": "Allowed Guest",
+      "confidence": 92,
+      "image": "Allowed_Guest.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:27",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-02-27.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:42",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-02-42.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:50",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 60,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:57",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-02-57.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:13",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-03-13.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:29",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-03-29.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:44",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-03-44.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:00",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-04-00.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:15",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-04-15.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:31",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-04-31.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:49",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 65,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:19",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-06-19.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:34",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-06-34.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:50",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-06-50.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:19",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-10-19.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:21",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 60,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:34",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-10-34.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:50",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-10-50.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:11:13",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-11-13.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:26",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 66,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:27",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-14-27.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:42",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-14-42.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:58",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-14-58.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:15:13",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-15-13.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:16:21",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-16-21.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:16:37",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-16-37.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:20",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-23-20.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:35",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-23-35.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:50",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-23-50.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:05",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-24-05.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:21",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-24-21.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:29",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 64,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:48",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-24-48.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:06",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-25-06.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:21",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-25-21.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:37",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-25-37.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:57",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-25-57.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:13",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-26-13.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:29",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-26-29.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:30",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 61,
+      "image": "Deepakkeshri__20261229_164100.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:45",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-26-45.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:01",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-27-01.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:16",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-27-16.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:33",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-27-33.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:48",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-27-48.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:03",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-28-03.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:19",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-28-19.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:34",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-28-34.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:49",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-28-49.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:29:40",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-29-40.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:31:03",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-31-03.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:31:48",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-31-48.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:32:10",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-32-10.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:35:49",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-35-49.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:04",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-36-04.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:19",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-36-19.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:34",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-36-34.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:37:49",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-37-49.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:38:06",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-38-06.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:38:21",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-38-21.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:39:50",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 92,
+      "image": "Deepakkeshri.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:39:59",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-39-59.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:40:31",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-40-31.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:41:02",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-41-02.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:55:51",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-55-51.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:55:57",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 74,
+      "image": "Deepakkeshri__20261229_173742.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:56:23",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-56-23.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:00",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-59-00.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:03",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 70,
+      "image": "Deepakkeshri__20261229_173742.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:21",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-59-21.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:40",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_17-59-40.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:27",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-12-27.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:29",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 77,
+      "image": "Deepakkeshri__20261229_173742.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:44",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-12-44.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:09",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-13-09.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:29",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-13-29.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:56",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-13-56.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:14:12",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-14-12.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:23:38",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-23-38.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:23:41",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 60,
+      "image": "Deepakkeshri__20261229_173742.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:09",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-24-09.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:37",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-24-37.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:58",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-24-58.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:25:20",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-25-20.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:25:40",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 76,
+      "image": "Deepakkeshri__20261229_173742.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 18:26:08",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-26-08.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:27:01",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-27-01.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:27:39",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 81,
+      "image": "Deepakkeshri__20261229_173742.jpg",
+      "action": "Authorized Access"
+    },
+    {
+      "timestamp": "2026-12-29 18:28:30",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-28-30.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:28:58",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-28-58.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:29:20",
+      "is_intruder": true,
+      "name": "Unknown",
+      "confidence": 100,
+      "image": "intruder_2026-12-29_18-29-20.jpg",
+      "action": "Logged & Email Dispatched"
+    },
+    {
+      "timestamp": "2026-12-29 18:29:38",
+      "is_intruder": false,
+      "name": "Deepakkeshri",
+      "confidence": 75,
+      "image": "Deepakkeshri__20261229_173742.jpg",
       "action": "Authorized Access"
     }
   ],
@@ -7975,6 +9111,1791 @@
       "type": "EMAIL",
       "recipient": "In-App Console",
       "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:16",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:27:16. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:21",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:27:16! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:31",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:27:31. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:37",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:27:31! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:46",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:27:46. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:27:53",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:27:46! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:01",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:28:01. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:07",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:28:01! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:16",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:28:16. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:22",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:28:16! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:31",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:28:31. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:37",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:28:31! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:46",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:28:46. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:28:52",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:28:46! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:01",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:29:01. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:07",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:29:01! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:16",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:29:16. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:23",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:29:16! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:32",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:29:31. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:37",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:29:31! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:47",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:29:47. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:29:52",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:29:47! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:02",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:30:02. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:07",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:30:02! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:17",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:30:17. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:22",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:30:17! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:30:32",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:30:32. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:34:20",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:34:20. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:34:25",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:34:20! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:07",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:35:07. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:13",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:35:07! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:23",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:35:23. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:30",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:35:23! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:38",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:35:38. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:35:44",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:35:38! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:04",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:36:04. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:10",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:36:04! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:29",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:36:29. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:34",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:36:29! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:51",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:36:51. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:36:58",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:36:51! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:06",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:37:06. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:13",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:37:06! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:22",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:37:21. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:28",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:37:21! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:37",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:37:37. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:42",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:37:37! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:52",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:37:52. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:37:57",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:37:52! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:38:08",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:38:07. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:38:14",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:38:07! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:38:23",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:38:23. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:40:51",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:41:27",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:41:26. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:41:32",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:41:26! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:41:42",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:41:41. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:41:48",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:41:41! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:12",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:42:11. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:18",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:42:11! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:27",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:42:26. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:32",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:42:26! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:42",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:42:41. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:48",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:42:41! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:42:51",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:43:15",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:43:14. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:43:21",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:43:14! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:44:51",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:46:52",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:52",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:48:51. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:52",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:54",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 61%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:48:57",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:48:51! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:49:08",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:49:07. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:49:14",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:49:07! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:49:27",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:49:26. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:49:33",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:49:26! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:50:51",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:50:50. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:50:52",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:50:57",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:50:50! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:51:07",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 61%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:52:53",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:03",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:53:02. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:07",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:53:02! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:11",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 61%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:18",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 16:53:17. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 16:53:23",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 16:53:17! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 16:54:53",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Allowed Guest' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:28",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:02:27. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:33",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:02:27! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:43",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:02:42. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:48",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:02:42! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:51",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 60%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:02:58",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:02:57. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:05",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:02:57! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:14",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:03:13. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:19",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:03:13! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:29",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:03:29. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:34",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:03:29! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:45",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:03:44. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:03:51",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:03:44! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:01",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:04:00. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:06",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:04:00! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:16",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:04:15. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:21",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:04:15! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:33",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:04:31. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:40",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:04:31! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:04:50",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 65%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:20",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:06:19. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:25",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:06:19! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:35",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:06:34. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:41",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:06:34! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:06:51",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:06:50. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:20",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:10:19. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:22",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 60%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:25",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:10:19! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:35",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:10:34. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:40",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:10:34! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:51",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:10:50. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:10:56",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:10:50! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:11:14",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:11:13. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:11:19",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:11:13! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:27",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 66%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:28",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:14:27. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:35",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:14:27! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:43",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:14:42. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:48",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:14:42! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:14:59",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:14:58. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:15:04",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:14:58! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:15:14",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:15:13. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:15:19",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:15:13! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:16:22",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:16:21. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:16:27",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:16:21! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:16:38",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:16:37. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:21",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:23:20. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:25",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:23:20! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:36",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:23:35. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:41",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:23:35! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:51",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:23:50. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:23:56",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:23:50! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:06",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:24:05. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:12",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:24:05! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:21",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:24:21. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:26",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:24:21! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:30",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 64%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:49",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:24:48. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:24:54",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:24:48! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:07",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:25:06. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:12",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:25:06! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:22",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:25:21. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:27",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:25:21! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:38",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:25:37. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:43",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:25:37! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:25:59",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:25:57. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:04",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:25:57! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:14",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:26:13. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:19",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:26:13! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:30",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:26:29. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:31",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 61%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:35",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:26:29! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:46",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:26:45. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:26:51",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:26:45! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:02",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:27:01. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:08",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:27:01! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:18",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:27:16. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:22",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:27:16! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:34",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:27:33. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:39",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:27:33! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:49",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:27:48. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:27:54",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:27:48! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:04",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:28:03. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:09",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:28:03! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:19",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:28:19. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:24",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:28:19! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:34",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:28:34. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:39",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:28:34! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:49",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:28:49. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:28:54",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:28:49! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:29:40",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:29:40. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:29:45",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:29:40! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:31:04",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:31:03. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:31:09",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:31:03! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:31:49",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:31:48. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:31:55",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:31:48! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:32:10",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:32:10. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:32:15",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:32:10! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:35:49",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:35:49. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:35:55",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:35:49! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:04",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:36:04. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:10",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:36:04! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:19",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:36:19. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:25",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:36:19! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:34",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:36:34. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:36:40",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:36:34! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:37:51",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:37:49. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:37:57",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:37:49! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:38:07",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:38:06. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:38:12",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:38:06! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:38:22",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:38:21. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:38:27",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:38:21! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:39:51",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 92%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:40:00",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:39:59. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:40:06",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:39:59! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:40:31",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:40:31. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:40:36",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:40:31! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:41:03",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:41:02. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:41:08",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:41:02! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:55:52",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:55:51. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:55:57",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:55:51! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:55:59",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 74%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:56:24",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:56:23. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:56:29",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:56:23! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:01",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:59:00. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:04",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 70%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:06",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:59:00! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:22",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:59:21. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:27",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:59:21! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:41",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 17:59:40. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 17:59:45",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 17:59:40! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:29",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:12:27. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:30",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 77%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:34",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:12:27! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:45",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:12:44. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:12:51",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:12:44! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:10",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:13:09. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:15",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:13:09! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:30",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:13:29. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:36",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:13:29! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:13:57",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:13:56. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:14:02",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:13:56! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:14:13",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:14:12. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:14:18",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:14:12! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:23:39",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:23:38. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:23:42",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 60%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:23:45",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:23:38! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:10",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:24:09. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:15",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:24:09! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:38",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:24:37. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:43",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:24:37! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:24:59",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:24:58. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:25:04",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:24:58! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:25:21",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:25:20. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:25:27",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:25:20! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:25:41",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 76%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:26:09",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:26:08. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:26:15",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:26:08! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:27:01",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:27:01. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:27:07",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:27:01! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:27:40",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 81%).",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:28:31",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:28:30. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:28:36",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:28:30! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:28:59",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:28:58. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:29:05",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:28:58! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:29:21",
+      "type": "SMS",
+      "recipient": "None",
+      "content": "Intruder detected at 2026-12-29 18:29:20. SMS alerts disabled.",
+      "status": "Simulated"
+    },
+    {
+      "timestamp": "2026-12-29 18:29:26",
+      "type": "EMAIL",
+      "recipient": "deepak86306keshri@gmail.com",
+      "content": "\ud83d\udea8 Smart Home Intruder Detection Alert: Intruder detected at 2026-12-29 18:29:20! Status: NOT ALLOWED. Please check your home security camera dashboard immediately.",
+      "status": "Delivered"
+    },
+    {
+      "timestamp": "2026-12-29 18:29:40",
+      "type": "EMAIL",
+      "recipient": "In-App Console",
+      "content": "\ud83d\udd13 Smart Home Intruder Detection Info: Registered user 'Deepakkeshri' was recognized at the front door (Confidence: 75%).",
       "status": "Simulated"
     }
   ]

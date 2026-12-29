@@ -202,6 +202,8 @@ function showIntruderAlert() {
 }
 
 let lastAuthTime = 0;
+let consecutiveIntruderFrames = 0;
+
 
 function showAuthorizedAlert(accessText) {
     const now = Date.now();
@@ -362,12 +364,19 @@ function showAuthorizedAlert(accessText) {
                 if (data.image && isStreamingActive) {
                     img.src = data.image;
                 }
-                // Render par direct intruder alert trigger karne ke liye
-                if (data.status === "INTRUDER DETECTED") {
+                // Multi-frame stability check taaki flicker na ho
+            if (data.status === "AUTHORIZED ACCESS") {
+                consecutiveIntruderFrames = 0;
+                showAuthorizedAlert(data.access);
+            } else if (data.status === "INTRUDER DETECTED") {
+                consecutiveIntruderFrames++;
+                if (consecutiveIntruderFrames >= 4 && (Date.now() - lastAuthTime > 5000)) {
                     showIntruderAlert();
-                } else if (data.status=== "AUTHORIZED ACCESS") {
-                    showAuthorizedAlert(data.access);
+                }
+            } else {
+                consecutiveIntruderFrames = 0;
             }
+
         }
             } catch (err) {
                 console.error("Frame upload loop error:", err);
@@ -381,7 +390,16 @@ function showAuthorizedAlert(accessText) {
     }
 
     // Dynamic Updates when receiving SSE events
-    window.updateDashboardData = function(data) {
+    
+        window.updateDashboardData = function(data) {
+    // Agar Authorized User detect hua hai toh green banner aur voice chalayein
+    if (data.status === "AUTHORIZED ACCESS" || (data.access && data.access.startsWith("Granted"))) {
+        showAuthorizedAlert(data.access);
+        return;
+    }
+
+    // Increment alerts counter (baaki purana code waisa hi rahega)
+
         // Increment alerts counter
         const alertValElem = document.getElementById('stat-intruder-count');
         let currentCount = parseInt(alertValElem.innerText);
@@ -413,6 +431,7 @@ function showAuthorizedAlert(accessText) {
         feedList.insertBefore(newAlert, feedList.firstChild);
         showIntruderAlert(); // Trigger visual and voice alert
     };
+
 </script>
 {% endblock %}
 

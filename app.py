@@ -413,6 +413,11 @@ def trigger_known_face_log(name, confidence, filename, timestamp):
             db_data["logs"] = []
         db_data["logs"].append(log_entry)
         save_db(db_data)
+        send_sse_event("intruder_alert", {
+            "status": "AUTHORIZED ACCESS",
+            "access": f"Granted ({name})",
+            "time": timestamp,
+        })
 
         # Log details of the detected authorized face in the message center
         msg_content = f"🔓 Smart Home Intruder Detection Info: Registered user '{name}' was recognized at the front door (Confidence: {confidence}%)."
@@ -426,8 +431,8 @@ def trigger_known_face_log(name, confidence, filename, timestamp):
 # Camera Capture Thread
 def camera_stream_loop():
     global camera, latest_frame
-    
-    # Try opening camera 0
+
+# Try opening camera 0
     camera = cv2.VideoCapture(0)
     
     # Simulated Camera states (fallbacks)
@@ -443,11 +448,13 @@ def camera_stream_loop():
     state_timer = time.time()
     
     while True:
+        
         timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         db_data = load_db()
         settings = db_data.get("settings", {})
         detection_enabled = settings.get("intruder_detection_enabled", True)
         threshold = settings.get("recognition_threshold", 40)
+
         
         if not use_mock_stream:
             # Physical camera stream
