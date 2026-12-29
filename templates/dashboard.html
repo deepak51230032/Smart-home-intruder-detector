@@ -15,6 +15,10 @@
     🚨 WARNING: INTRUDER DETECTED! Alert email sent to owner.
 </div>
 
+<div id="authorized-banner" style="display: none; background-color: #16a34a; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 18px; border-radius: 8px; margin: 15px 0;">
+    ✅ ACCESS GRANTED: Welcome back!
+</div>
+
 <style>
 @keyframes blink {
     50% { opacity: 0.6; }
@@ -197,6 +201,45 @@ function showIntruderAlert() {
     }, 5000);
 }
 
+let lastAuthTime = 0;
+
+function showAuthorizedAlert(accessText) {
+    const now = Date.now();
+    if (now - lastAuthTime < 10000) return; // 10 second cooldown
+    lastAuthTime = now;
+
+    // "Granted (Name)" mein se naam nikalna
+    let userName = "";
+    const match = accessText && accessText.match(/\(([^)]+)\)/);
+    if (match && match[1]) {
+        userName = match[1];
+    }
+
+    const banner = document.getElementById("authorized-banner");
+    if (banner) {
+        banner.innerText = userName 
+            ? `✅ ACCESS GRANTED: Welcome, ${userName}!` 
+            : `✅ ACCESS GRANTED!`;
+        banner.style.display = "block";
+    }
+
+    // Voice message bolna
+    window.speechSynthesis.cancel();
+    const spokenText = userName 
+        ? `Access granted. Welcome ${userName}.` 
+        : `Access granted.`;
+    const message = new SpeechSynthesisUtterance(spokenText);
+    message.lang = 'en-US';
+    message.rate = 1.0;
+    message.pitch = 1.0;
+    message.volume = 1.0;
+    window.speechSynthesis.speak(message);
+
+    setTimeout(() => {
+        if (banner) banner.style.display = "none";
+    }, 5000);
+}
+
     function handleStreamError() {
         document.getElementById('video-feed-img').style.display = 'none';
         document.getElementById('video-fallback').style.display = 'flex';
@@ -322,9 +365,10 @@ function showIntruderAlert() {
                 // Render par direct intruder alert trigger karne ke liye
                 if (data.status === "INTRUDER DETECTED") {
                     showIntruderAlert();
-                }
+                } else if (data.status=== "AUTHORIZED ACCESS") {
+                    showAuthorizedAlert(data.access);
             }
-
+        }
             } catch (err) {
                 console.error("Frame upload loop error:", err);
             }
