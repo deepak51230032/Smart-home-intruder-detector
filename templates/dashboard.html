@@ -314,12 +314,17 @@ function showIntruderAlert() {
                 });
                 
                 // Only update UI if user hasn't clicked Stop while request was in flight
-                if (response.ok && isStreamingActive) {
-                    const data = await response.json();
-                    if (data.image && isStreamingActive) {
-                        img.src = data.image;
-                    }
+              if (response.ok && isStreamingActive) {
+                const data = await response.json();
+                if (data.image && isStreamingActive) {
+                    img.src = data.image;
                 }
+                // Render par direct intruder alert trigger karne ke liye
+                if (data.status === "INTRUDER DETECTED") {
+                    showIntruderAlert();
+                }
+            }
+
             } catch (err) {
                 console.error("Frame upload loop error:", err);
             }
