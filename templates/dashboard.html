@@ -11,6 +11,16 @@
     <div id="system-status" class="live-badge">System Live</div>
 </div>
 
+<div id="intruder-banner" style="display: none; background-color: #dc2626; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 18px; border-radius: 8px; margin: 15px 0; animation: blink 1s infinite;">
+    🚨 WARNING: INTRUDER DETECTED! Alert email sent to owner.
+</div>
+
+<style>
+@keyframes blink {
+    50% { opacity: 0.6; }
+}
+</style>
+
 <div class="dashboard-grid">
     <!-- Left Column: Video Feed and Stats -->
     <div class="left-column">
@@ -159,6 +169,34 @@
 
 {% block scripts %}
 <script>
+    let lastAlertTime = 0;
+
+function triggerVoiceAlert() {
+    window.speechSynthesis.cancel();
+    const message = new SpeechSynthesisUtterance("Alert! Intruder Detected. Unauthorized access.");
+    message.lang = 'en-US';
+    message.rate = 1.0;
+    message.pitch = 1.1;
+    message.volume = 1.0;
+    window.speechSynthesis.speak(message);
+}
+
+function showIntruderAlert() {
+    const now = Date.now();
+    if (now - lastAlertTime < 10000) return; // 10 second cooldown
+    lastAlertTime = now;
+
+    const banner = document.getElementById("intruder-banner");
+    if (banner) {
+        banner.style.display = "block";
+    }
+    triggerVoiceAlert();
+
+    setTimeout(() => {
+        if (banner) banner.style.display = "none";
+    }, 5000);
+}
+
     function handleStreamError() {
         document.getElementById('video-feed-img').style.display = 'none';
         document.getElementById('video-fallback').style.display = 'flex';
@@ -324,6 +362,7 @@
         `;
         
         feedList.insertBefore(newAlert, feedList.firstChild);
+        showIntruderAlert(); // Trigger visual and voice alert
     };
 </script>
 {% endblock %}
